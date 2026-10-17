@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập / Đăng ký - Phúc Long Coffee & Tea</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f2f4f7;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      padding: 35px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid #eaeaea;
+    }
+
+    .login-header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .login-header .logo img {
+      height: 75px;
+      object-fit: contain;
+    }
+
+    .home-btn {
+      position: absolute;
+      right: 0;
+      top: 10px;
+      font-size: 24px;
+      color: #888;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .home-btn:hover {
+      color: #0c713d;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid #eee;
+      margin-bottom: 25px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #888;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab.active {
+      color: #0c713d;
+      border-bottom-color: #0c713d;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 16px;
+      font-size: 15px;
+      color: #222;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: #0c713d;
+      box-shadow: 0 0 0 3px rgba(12, 113, 61, 0.12);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 50px;
+      border: 0;
+      border-radius: 25px;
+      background: #0c713d;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      box-shadow: 0 4px 14px rgba(12, 113, 61, 0.2);
+    }
+
+    .submit-btn:hover {
+      background: #095d31;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 520px) {
+      .login-container {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-container">
+    <div class="login-header">
+      <div class="logo">
+        <img src="https://congtyquatang.com.vn/wp-content/uploads/2026/04/logo-phuc-long-vector-thumbnail-1.jpg" alt="Phúc Long Logo">
+      </div>
+      <a href="phuclong.html" class="home-btn" aria-label="Về trang chủ" title="Trở về trang chủ"><i class="fa-solid fa-house"></i></a>
+    </div>
+
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="loginTab">Đăng Nhập</div>
+      <div class="auth-tab" id="regTab">Đăng Ký</div>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="usernameInput">Tên đăng nhập</label>
+        <input type="text" id="usernameInput" class="form-input" placeholder="Nhập tên đăng nhập..." required>
+      </div>
+      <div class="form-group">
+        <label for="passwordInput">Mật khẩu</label>
+        <input type="password" id="passwordInput" class="form-input" placeholder="Nhập mật khẩu..." required>
+      </div>
+      <button type="submit" class="submit-btn">ĐĂNG NHẬP</button>
+    </form>
+
+    <form id="regForm" style="display: none;">
+      <div class="form-group">
+        <label for="regUsernameInput">Tên đăng ký</label>
+        <input type="text" id="regUsernameInput" class="form-input" placeholder="Tạo tên đăng ký..." required>
+      </div>
+      <div class="form-group">
+        <label for="regPasswordInput">Mật khẩu</label>
+        <input type="password" id="regPasswordInput" class="form-input" placeholder="Tạo mật khẩu..." required>
+      </div>
+      <button type="submit" class="submit-btn">TẠO TÀI KHOẢN</button>
+    </form>
+  </main>
+
+
+
+  <script type="module">
+    import { login, register } from './auth.js';
+
+    const loginTab = document.getElementById('loginTab');
+    const regTab = document.getElementById('regTab');
+    const loginForm = document.getElementById('loginForm');
+    const regForm = document.getElementById('regForm');
+
+    loginTab.addEventListener('click', () => {
+      loginTab.classList.add('active');
+      regTab.classList.remove('active');
+      loginForm.style.display = 'block';
+      regForm.style.display = 'none';
+    });
+
+    regTab.addEventListener('click', () => {
+      regTab.classList.add('active');
+      loginTab.classList.remove('active');
+      regForm.style.display = 'block';
+      loginForm.style.display = 'none';
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('usernameInput').value.trim();
+      const password = document.getElementById('passwordInput').value.trim();
+
+      if (login(username, password)) {
+        window.location.href = 'phuclong.html';
+      }
+    });
+
+    regForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('regUsernameInput').value.trim();
+      const password = document.getElementById('regPasswordInput').value.trim();
+
+      if (register(username, password)) {
+        loginTab.click();
+        document.getElementById('usernameInput').value = username;
+      }
+    });
+
+
+  </script>
+
+</body>
+
+</html>

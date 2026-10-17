@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phúc Long Coffee & Tea</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333;
+    }
+
+    .header {
+      border-bottom: 1px solid #e5e5e5;
+      background-color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: box-shadow 0.3s;
+    }
+
+    .header.scrolled {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .top-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .search-box {
+      background-color: #f2f4f7;
+      border-radius: 20px;
+      padding: 8px 15px;
+      display: flex;
+      align-items: center;
+      width: 350px;
+    }
+
+    .search-box i {
+      color: #888;
+      margin-right: 8px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cart-nav {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f2f4f7;
+      color: #0c713d;
+      font-size: 18px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .cart-nav:hover {
+      background: #e5eee8;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 10px;
+      background: #c73528;
+      color: #fff;
+      font-size: 11px;
+      line-height: 18px;
+      text-align: center;
+    }
+
+    .delivery-wrap {
+      position: relative;
+    }
+
+    .delivery-btn {
+      background-color: #f2f4f7;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0c713d;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .delivery-menu {
+      position: absolute;
+      top: 120%;
+      right: 0;
+      min-width: 220px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      list-style: none;
+      overflow: hidden;
+      display: none;
+    }
+
+    .delivery-menu.open {
+      display: block;
+    }
+
+    .delivery-menu li {
+      padding: 12px 16px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .delivery-menu li:hover {
+      background: #f2f4f7;
+      color: #0c713d;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 15px;
+      font-size: 20px;
+      color: #0c713d;
+      cursor: pointer;
+    }
+
+    .main-nav {
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .main-nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 30px;
+      padding: 12px 0;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #444;
+      font-weight: bold;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: #0c713d;
+    }
+
+    .hero-banner {
+      max-width: 1200px;
+      margin: 15px auto;
+      position: relative;
+    }
+
+    .banner-wrapper {
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .slides-track {
+      display: flex;
+      transition: transform 0.7s ease;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: #ccc;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background-color: #0c713d;
+    }
+
+    .news-section {
+      max-width: 1200px;
+      margin: 40px auto;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .section-title h2 {
+      font-size: 22px;
+      color: #0c713d;
+      margin-bottom: 5px;
+    }
+
+    .section-title p {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .news-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: left;
+      transition: box-shadow 0.25s ease, opacity 0.6s, transform 0.6s;
+    }
+
+    .news-card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .news-card.reveal {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .news-card.reveal.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .news-card a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card-img {
+      aspect-ratio: 3 / 2;
+      border-bottom: 1px solid #e8731a;
+      background: #f2f4f7;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-views {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 16px 14px;
+      font-size: 15px;
+      color: #999;
+      border-bottom: 1px solid #bbb;
+    }
+
+    .card-title {
+      padding: 16px 14px 18px;
+      font-size: 16px;
+      font-weight: normal;
+      line-height: 1.6;
+      text-transform: uppercase;
+      color: #222;
+    }
+
+    @media (max-width: 900px) {
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menu-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .menu-container h1 {
+      font-size: 32px;
+      text-align: center;
+      color: #0c713d;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    #loading {
+      text-align: center;
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .item-cards {
+      background: #fff;
+      border: 1px solid #e4e4e4;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .item-cards:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(12, 113, 61, 0.12);
+    }
+
+    .item-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #f5f5f5;
+    }
+
+    .item-info {
+      padding: 16px 14px 18px;
+    }
+
+    .item-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #222;
+      min-height: 48px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .item-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0c713d;
+      margin-bottom: 14px;
+    }
+
+    .item-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #0c713d;
+      color: white;
+      font-weight: 700;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .item-btn:hover {
+      background: #095d31;
+    }
+
+    @media (max-width: 980px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-container {
+        padding: 0 12px;
+      }
+    }
+
+    .comments,
+    .comments-section {
+      max-width: 1200px;
+      margin: 50px auto 60px;
+      padding: 0 20px;
+    }
+
+    .comments h2,
+    .comments-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #222222;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comments h2 i,
+    .comments-title i {
+      color: #c59b6c;
+      font-size: 26px;
+    }
+
+    .container-comment {
+      background: #ffffff;
+      border: 1px solid #e9e9e9;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      margin-bottom: 30px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .container-comment:hover {
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    #commentForm {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .rate {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rate label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333333;
+    }
+
+    .rate select {
+      width: 100%;
+      padding: 13px 18px;
+      border: 1px solid #dfdfdf;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #333333;
+      background-color: #ffffff;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      appearance: none;
+      -webkit-appearance: none;
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      background-size: 12px;
+    }
+
+    .rate select:focus {
+      border-color: #0c713d;
+      box-shadow: 0 0 0 3.5px rgba(12, 113, 61, 0.12);
+    }
+
+    #commentInput {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px 18px;
+      border: 1px solid #dfdfdf;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #333333;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #commentInput:focus {
+      border-color: #0c713d;
+      box-shadow: 0 0 0 3.5px rgba(12, 113, 61, 0.12);
+    }
+
+    #commentInput::placeholder {
+      color: #999999;
+    }
+
+    .container-comment .btn-primary,
+    #commentForm button {
+      width: 100%;
+      padding: 14px 20px;
+      background: #0c713d;
+      color: #ffffff;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(12, 113, 61, 0.2);
+    }
+
+    .container-comment .btn-primary:hover,
+    #commentForm button:hover {
+      background: #095d31;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(12, 113, 61, 0.3);
+    }
+
+    .container-comment .btn-primary:active,
+    #commentForm button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .container-comment {
+        padding: 20px 18px;
+      }
+    }
+
+    .auth-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      padding: 8px 16px;
+      border: 1px solid #0c713d;
+      background: transparent;
+      color: #0c713d;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: #0c713d;
+      color: #fff;
+    }
+
+    .btn-primary,
+    .btn-primary-sm,
+    #registerBtn {
+      padding: 8px 18px;
+      border: none;
+      background: #0c713d;
+      color: #ffffff;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 10px rgba(12, 113, 61, 0.2);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover,
+    .btn-primary-sm:hover,
+    #registerBtn:hover {
+      background: #095d31;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(12, 113, 61, 0.3);
+    }
+
+    #commentForm .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 16px;
+      border-radius: 30px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-content h2 {
+      margin-bottom: 20px;
+      color: #0c713d;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #888;
+    }
+
+    .close-modal:hover {
+      color: #000;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input {
+      padding: 12px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #0c713d;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .comment-item {
+      background: #ffffff;
+      border: 1px solid #ebebeb;
+      border-radius: 12px;
+      padding: 18px 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: #0c713d;
+      font-size: 15px;
+    }
+
+    .comment-date {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .comment-rating {
+      font-size: 14px;
+    }
+
+    .comment-content {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .no-comments {
+      text-align: center;
+      color: #777;
+      font-style: italic;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <div class="top-bar">
+      <div class="logo">
+        <img src="https://congtyquatang.com.vn/wp-content/uploads/2026/04/logo-phuc-long-vector-thumbnail-1.jpg"
+          alt="Phúc Long Logo">
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Bạn muốn mua gì...">
+      </div>
+
+      <div class="header-right">
+        <div class="delivery-wrap">
+          <div class="delivery-btn" id="deliveryBtn">
+            <i class="fa-solid fa-motorcycle"></i>
+            <span id="deliveryText">Chọn Phương Thức Nhận Hàng</span>
+          </div>
+        </div>
+        <a class="cart-nav" href="shop.html" aria-label="Mở giỏ hàng">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </a>
+        <div id="authSection" class="auth-section">
+          <div class="user-actions">
+            <i class="fa-regular fa-envelope"></i>
+            <a href="login.html" aria-label="Đăng nhập / Đăng ký" style="color:inherit;text-decoration:none"><i
+                class="fa-regular fa-user"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="https://www.phuclong.com.vn/" class="active">TRANG CHỦ</a></li>
+        <li><a href="https://www.phuclong.com.vn/dong-goi/bst-moi--c46">SẢN PHẨM ĐÓNG GÓI</a></li>
+        <li><a href="https://www.phuclong.com.vn/ve-chung-toi/ca-phe/hanh-trinh-tach-ca-phe-dam-vi">VỀ CHÚNG TÔI</a>
+        </li>
+        <li><a href="https://www.phuclong.com.vn/khuyen-mai">KHUYẾN MÃI</a></li>
+        <li><a href="https://www.phuclong.com.vn/hoi-vien">HỘI VIÊN</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero-banner" id="hero">
+    <div class="banner-wrapper">
+      <div class="slides-track" id="track">
+        <div class="slide"><img
+            src="https://s3-hcmc02.higiocloud.vn/images/2026/09/websitecover_2560x768-20260930122843.jpg"
+            alt="Banner 1"></div>
+        <div class="slide"><img
+            src="https://s3-hcmc02.higiocloud.vn/images/2026/09/website-cover-combo-summer-2560x768-20260929023537.jpg"
+            alt="Banner 2"></div>
+        <div class="slide"><img
+            src="https://s3-hcmc02.higiocloud.vn/images/2026/02/z7070748496563_416ddd34ea48bf24badadf031e62de1a-20260227071559.jpg"
+            alt="Banner 3"></div>
+        <div class="slide"><img
+            src="https://s3-hcmc02.higiocloud.vn/images/2026/09/chill-cung-pl-header-banner-20260930124030.png"
+            alt="Banner 4"></div>
+      </div>
+    </div>
+    <div class="slider-dots" id="dots"></div>
+  </section>
+
+  <section class="menu-container">
+    <h1>Menu</h1>
+    <div id="loading" class="loading-spinner">Đang tải dữ liệu...</div>
+    <div class="menu-grid" id="itemList">
+    </div>
+  </section>
+
+  <section class="news-section">
+    <div class="section-title">
+      <h2>Tin tức & Khuyến mãi</h2>
+      <p>Tin tức & Khuyến mãi của Phúc Long</p>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <a href="https://www.phuclong.com.vn/khuyen-mai/-20260930122229">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/images/2026/09/websitecover_2560x768-20260930122843.jpg" alt="Tin 1">
+          </div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>1107</span></div>
+          <h3 class="card-title">Lần đầu tiên: Ly giòn ăn được, bạn đã thử chưa?</h3>
+        </a>
+      </div>
+
+      <div class="news-card reveal">
+        <a href="https://www.phuclong.com.vn/khuyen-mai/-20260929021127">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/phuclong/2026/09/thumbnail-website-post-1920x1080-20260929021226.jpg"
+              alt="Tin 2"></div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>574</span></div>
+          <h3 class="card-title">COMBO GIAO MÙA | BÁNH NGỌT - TRÀ THƠM ✨</h3>
+        </a>
+      </div>
+
+      <div class="news-card reveal">
+        <a
+          href="https://www.phuclong.com.vn/khuyen-mai/the-le-cuoc-thi-chia-se-khoanh-khac-chill-thu-cung-phuc-long-20260924043017">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/phuclong/2026/09/chill-cung-pl-thumbnail-20260930123952.png"
+              alt="Tin 3"></div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>446</span></div>
+          <h3 class="card-title">THỂ LỆ CUỘC THI CHIA SẺ KHOẢNH KHẮC “CHILL THU CÙNG PHÚC LONG"</h3>
+        </a>
+      </div>
+
+      <div class="news-card reveal">
+        <a href="https://www.phuclong.com.vn/khuyen-mai/them-di-uong-phuc-long---de-be-dua-don-20260828044801">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/phuclong/2026/08/1600x900_be-x-phuc-long-20260828044744.jpg"
+              alt="Tin 4"></div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>755</span></div>
+          <h3 class="card-title">Thèm đi uống Phúc Long - Để Be đưa đón!</h3>
+        </a>
+      </div>
+
+      <div class="news-card reveal">
+        <a href="https://www.phuclong.com.vn/khuyen-mai/mung-dai-le-29-canh-dieu-noi-trieu-tam-giao-20260827024751">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/phuclong/2026/08/lcd-1920-x-1080-20260827023812.png" alt="Tin 5">
+          </div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>1416</span></div>
+          <h3 class="card-title">MỪNG ĐẠI LỄ 2/9: CÁNH DIỀU NỐI TRIỆU TÂM GIAO</h3>
+        </a>
+      </div>
+
+      <div class="news-card reveal">
+        <a
+          href="https://www.phuclong.com.vn/khuyen-mai/khai-truong-flagship-phuc-long-hoan-kiem---ha-noi-20260826021327">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/phuclong/2026/08/1787710016470_1891597338454129514_1891597338454129514_aada3d1c04c41ce54555c0a5ffaafd96-20260826021004.jpg"
+              alt="Tin 6"></div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>799</span></div>
+          <h3 class="card-title">KHAI TRƯƠNG FLAGSHIP PHÚC LONG HOÀN KIẾM - HÀ NỘI</h3>
+        </a>
+      </div>
+
+      <div class="news-card reveal">
+        <a href="https://www.phuclong.com.vn/khuyen-mai/deal-hoi-giai-nhiet-cung-phuc-long---vnpay-20260822045632">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/phuclong/2026/08/pos-screen-1024x768-20260822045520.jpg" alt="Tin 7">
+          </div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>1354</span></div>
+          <h3 class="card-title">DEAL HỜI GIẢI NHIỆT CÙNG PHÚC LONG - VNPAY</h3>
+        </a>
+      </div>
+
+      <div class="news-card reveal">
+        <a
+          href="https://www.phuclong.com.vn/khuyen-mai/the-le-chuong-trinh-tich-tem-doi-qua---khai-truong-phuc-long-hoan-kiem-20260813025021">
+          <div class="card-img"><img
+              src="https://s3-hcmc02.higiocloud.vn/phuclong/2026/08/1787710016470_1891597338454129514_1891597338454129514_aada3d1c04c41ce54555c0a5ffaafd96-20260826021004.jpg"
+              alt="Tin 8"></div>
+          <div class="card-views"><i class="fa-regular fa-eye"></i><span>1195</span></div>
+          <h3 class="card-title">THỂ LỆ CHƯƠNG TRÌNH "TÍCH TEM ĐỔI QUÀ" - KHAI TRƯƠNG PHÚC LONG HOÀN KIẾM</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="comments-section">
+    <h2 class="comments-title"><i class="fa-solid fa-comments" style="color: rgb(78, 225, 65);"></i>Đánh Giá Từ Khách Hàng</h2>
+
+    <div class="container-comment">
+      <form id="commentForm">
+        <div class="rate">
+          <label>Đánh giá của bạn:</label>
+          <select id="ratingInput">
+            <option value="5">⭐⭐⭐⭐⭐ (Tuyệt vời)</option>
+            <option value="4">⭐⭐⭐⭐ (Rất tốt)</option>
+            <option value="3">⭐⭐⭐ (Bình thường)</option>
+            <option value="2">⭐⭐ (Kém)</option>
+            <option value="1">⭐ (Tệ)</option>
+          </select>
+        </div>
+        <textarea id="commentInput" placeholder="Nhập bình luận của bạn..." required></textarea>
+        <button type="submit" class="btn btn-primary">Gửi Đánh Giá</button>
+      </form>
+    </div>
+
+    <div class="comments-list" id="commentsList">
+    </div>
+  </section>
+
+  <script type="module" src="./app.js"></script>
+
+  <script>
+    const hero = document.getElementById('hero');
+    const track = document.getElementById('track');
+    const total = track.children.length;
+    const dotsBox = document.getElementById('dots');
+    let current = 0;
+    let timer;
+
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => { goTo(i); startAuto(); });
+      dotsBox.appendChild(dot);
+    }
+    const dots = dotsBox.querySelectorAll('.dot');
+
+    function goTo(index) {
+      dots[current].classList.remove('active');
+      current = (index + total) % total;
+      track.style.transform = 'translateX(' + (-current * 100) + '%)';
+      dots[current].classList.add('active');
+    }
+
+    function startAuto() {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), 3500);
+    }
+
+    hero.addEventListener('mouseleave', startAuto);
+
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        const keyword = encodeURIComponent(e.target.value.trim());
+        window.location.href = `https://www.phuclong.com.vn/menu/thuc-uong--c15/ca-phe--c01189?keyword=${keyword}`;
+      }
+    });
+
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('show'), i * 120);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.news-card.reveal').forEach(card => observer.observe(card));
+  </script>
+
+</body>
+
+</html>

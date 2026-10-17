@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "name": "Trà Sữa Phúc Long (L)",
+        "price": 60000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/03/ts-phuc-long100-20260312080904.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Trà Ô Long Sữa (L)",
+        "price": 60000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/03/ts-o-long100-20260312080734.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Trà Vải Lài (L)",
+        "price": 65000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/03/tra-vai-lai100-20260312081006.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Trà Lucky Tea (L)",
+        "price": 70000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/09/lucky-tea100-20260911175745.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Trà Sữa Phúc Long (L)",
+        "price": 60000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/03/ts-phuc-long100-20260312080904.jpg"
+    },
+    {
+        "id": 6,
+        "name": "Trà Sữa Socola (M)",
+        "price": 60000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/03/ts-socola100-20260312080933.jpg"
+    },
+    {
+        "id": 7,
+        "name": "Hồng Trà Sữa (L)",
+        "price": 60000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/03/hong-tra-sua100-20260312044444.jpg"
+    },
+    {
+        "id": 8,
+        "name": "Yến Mạch Matcha Latte (L)",
+        "price": 69000,
+        "image": "https://s3-hcmc02.higiocloud.vn/images/2026/09/tra-oatcha-matcha-latte_thumbnail-20260908025555.jpg"
+    }
+]

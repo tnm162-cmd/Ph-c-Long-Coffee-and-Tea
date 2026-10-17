@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Phúc Long</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7f5;
+            color: #292f2b;
+            font-family: Arial, sans-serif;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .shop {
+            width: min(100% - 40px, 1114px);
+            margin: 0 auto;
+            padding-bottom: 56px;
+        }
+
+        .shop-header {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .shop-logo img {
+            display: block;
+            width: 180px;
+            max-height: 54px;
+            object-fit: contain;
+        }
+
+        .shop-main {
+            color: #0c713d;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .shop-main:hover {
+            color: #095d31;
+        }
+
+        .shop-hero {
+            min-height: 185px;
+            padding: 30px 26px;
+            border-radius: 15px;
+            background: #0c713d;
+            color: #fff;
+            box-shadow: 0 18px 38px rgba(12, 113, 61, 0.16);
+        }
+
+        .shop-hero-header-text {
+            margin: 0 0 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .shop-hero-title {
+            margin: 0 0 10px;
+            font-family: Georgia, serif;
+            font-size: clamp(27px, 4vw, 40px);
+        }
+
+        .shop-hero-lead {
+            max-width: 500px;
+            margin: 0;
+            color: #e5f0e9;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 334px;
+            align-items: start;
+            gap: 28px;
+            margin-top: 34px;
+        }
+
+        .shop-bar {
+            margin: 2px 0 18px;
+        }
+
+        .shop-section-title,
+        .cart-title {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 22px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .menu-card {
+            display: flex;
+            min-height: 124px;
+            overflow: hidden;
+            border: 1px solid #e2eae4;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 5px 16px rgba(12, 65, 36, 0.06);
+        }
+
+        .menu-card img {
+            width: 110px;
+            min-height: 124px;
+            object-fit: cover;
+            background: #f2f5f2;
+        }
+
+        .menu-card-info {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 14px 12px;
+        }
+
+        .menu-card h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            line-height: 1.35;
+        }
+
+        .menu-card-price {
+            margin: auto 0 10px;
+            color: #0c713d;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .quantity-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control button,
+        .remove-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border: 1px solid #cbdccf;
+            border-radius: 50%;
+            background: #fff;
+            color: #0c713d;
+            cursor: pointer;
+        }
+
+        .quantity-control button:hover,
+        .remove-item:hover {
+            background: #edf5ef;
+        }
+
+        .quantity-value {
+            min-width: 18px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .shop-empty {
+            margin: 12px 0;
+            padding: 0;
+            color: #5f6d63;
+            line-height: 1.6;
+        }
+
+        .shop-cart {
+            position: sticky;
+            top: 20px;
+            padding: 22px 20px 20px;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 14px 34px rgba(12, 65, 36, 0.08);
+        }
+
+        .cart-title {
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5ebe6;
+            font-size: 20px;
+        }
+
+        .cart-lines {
+            display: grid;
+            gap: 14px;
+            max-height: 290px;
+            margin: 0;
+            padding: 16px 0;
+            overflow-y: auto;
+            list-style: none;
+        }
+
+        .cart-line {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-line-name {
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .cart-line-price {
+            color: #657168;
+            font-size: 12px;
+        }
+
+        .cart-line .quantity-control {
+            gap: 6px;
+        }
+
+        .cart-line .quantity-control button,
+        .cart-line .remove-item {
+            width: 25px;
+            height: 25px;
+            font-size: 12px;
+        }
+
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            margin: 3px 0 16px;
+            font-size: 15px;
+        }
+
+        .cart-summary strong {
+            color: #0c713d;
+            font-size: 18px;
+        }
+
+        .btn-checkout,
+        .btn-submit {
+            width: 100%;
+            padding: 14px 18px;
+            border: 0;
+            border-radius: 11px;
+            background: #0c713d;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-checkout:hover:not(:disabled),
+        .btn-submit:hover {
+            background: #095d31;
+        }
+
+        .btn-checkout:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .modal[hidden] {
+            display: none;
+        }
+
+        .modal {
+            position: fixed;
+            z-index: 10;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(27, 20, 16, 0.58);
+        }
+
+        .modal-box {
+            position: relative;
+            width: min(100%, 440px);
+            padding: 26px;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-box h2 {
+            margin: 0 0 20px;
+            font-family: Georgia, serif;
+        }
+
+        .form-checkout {
+            display: grid;
+            gap: 15px;
+        }
+
+        .form-checkout label {
+            display: grid;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .form-checkout input,
+        .form-checkout textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbdccf;
+            border-radius: 8px;
+            outline-color: #0c713d;
+            font-weight: 400;
+        }
+
+        .form-checkout textarea {
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbdccf;
+            border-radius: 9px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .modal-actions .btn-submit {
+            flex: 1.5;
+            padding: 12px;
+            border-radius: 9px;
+        }
+
+        .complete-content {
+            text-align: center;
+        }
+
+        .complete-icon {
+            display: grid;
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 14px;
+            place-items: center;
+            border-radius: 50%;
+            background: #e4f2e8;
+            color: #287640;
+            font-size: 26px;
+        }
+
+        .complete-content p {
+            margin: 0 0 20px;
+            color: #5f6d63;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 760px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .shop-cart {
+                position: static;
+                grid-row: 1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .shop {
+                width: min(100% - 24px, 1114px);
+            }
+
+            .shop-logo img {
+                width: 145px;
+            }
+
+            .shop-hero {
+                min-height: 0;
+                padding: 24px 20px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-card img {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shop">
+        <header class="shop-header">
+            <a href="./phuclong.html" class="shop-logo" aria-label="Phúc Long - Trang chủ">
+                <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/03/logo-phuc-long-coffee-and-tea.png"
+                    alt="Phúc Long Coffee & Tea">
+            </a>
+            <a href="./phuclong.html" class="shop-main"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Trang
+                chủ</a>
+        </header>
+
+        <section class="shop-hero" aria-labelledby="hero-title">
+            <p class="shop-hero-header-text">PHA TƯƠI MỖI NGÀY</p>
+            <h1 id="hero-title" class="shop-hero-title">Cà phê & trà cho ngày của bạn</h1>
+            <p class="shop-hero-lead">Chọn món, đặt nhanh — đơn của bạn sẽ hiển thị trên hệ thống quầy để pha ngay.</p>
+        </section>
+
+        <main class="shop-layout">
+            <section class="shop-main" aria-labelledby="menu-title">
+                <div class="shop-bar">
+                    <h2 class="shop-section-title" id="menu-title">Thực đơn</h2>
+                </div>
+                <div id="shop-menu" class="menu-grid"></div>
+                <p id="shop-empty" class="shop-empty" hidden>
+                    Bạn chưa chọn món nào!
+                </p>
+            </section>
+
+            <aside class="shop-cart" aria-label="Giỏ hàng">
+                <h2 class="cart-title">Giỏ hàng</h2>
+                <ul id="cart-lines" class="cart-lines" aria-live="polite"></ul>
+                <div class="cart-summary">
+                    <span>Tạm tính</span>
+                    <strong id="cart-sum">0&nbsp;₫</strong>
+                </div>
+                <button type="button" class="btn-checkout" id="btn-open-checkout" disabled>Thanh toán</button>
+            </aside>
+        </main>
+    </div>
+
+    <div class="modal" id="modal-checkout" hidden>
+        <div class="modal-backdrop" data-close-checkout></div>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+            <h2 id="checkout-title">Thông tin đặt hàng</h2>
+            <form class="form-checkout" id="form-checkout">
+                <label>
+                    Tên của bạn
+                    <input name="name" type="text" required autocomplete="name" placeholder="Nhập tên của bạn">
+                </label>
+                <label>
+                    Số điện thoại
+                    <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nhập số điện thoại">
+                </label>
+                <label>
+                    Ghi chú
+                    <textarea name="notes" rows="2" placeholder="Ít đường, mang đi,..."></textarea>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="checkout-cancel">Hủy</button>
+                    <button type="submit" class="btn-submit">Gửi đơn hàng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="complete-modal" hidden>
+        <div class="modal-backdrop" data-close-complete></div>
+        <div class="modal-box complete-content" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+            <div class="complete-icon" aria-hidden="true">✓</div>
+            <h2 id="complete-title">Đã đặt đơn hàng</h2>
+            <p>Cảm ơn bạn! Đơn hàng đã được ghi nhận.</p>
+            <button type="button" class="btn-submit" id="complete-close">Tiếp tục</button>
+        </div>
+    </div>
+
+    <script type="module" src="./shop.js"></script>
+</body>
+
+</html>

@@ -543,11 +543,12 @@
     <script type="module" src="./app.js"></script>
 
     <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+    <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
     <script>
         fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/0691a93b-2365-4192-b38b-5c621859250a/config")
             .then((res) => res.json())
             .then(({ webchat }) =>
-                VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "0691a93b-2365-4192-b38b-5c621859250a" })
+                VdkEdgeWebchat.mount({ ...webchat, mode: "embed", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "0691a93b-2365-4192-b38b-5c621859250a", target: document.getElementById("edge-chat") })
             )
     </script>
 

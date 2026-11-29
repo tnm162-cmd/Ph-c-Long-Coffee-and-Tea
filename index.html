@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phúc Long Coffee & Tea</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
   <style>
     * {
       margin: 0;
@@ -922,7 +923,8 @@
   </section>
 
   <section class="comments-section">
-    <h2 class="comments-title"><i class="fa-solid fa-comments" style="color: rgb(78, 225, 65);"></i>Đánh Giá Từ Khách Hàng</h2>
+    <h2 class="comments-title"><i class="fa-solid fa-comments" style="color: rgb(78, 225, 65);"></i>Đánh Giá Từ Khách
+      Hàng</h2>
 
     <div class="container-comment">
       <form id="commentForm">
@@ -946,6 +948,15 @@
   </section>
 
   <script type="module" src="./app.js"></script>
+
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+  <script>
+    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/0691a93b-2365-4192-b38b-5c621859250a/config")
+      .then((res) => res.json())
+      .then(({ webchat }) =>
+        VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "0691a93b-2365-4192-b38b-5c621859250a" })
+      )
+  </script>
 
   <script>
     const hero = document.getElementById('hero');
